@@ -1,0 +1,256 @@
+:root{--bg:#f6f0fa;--bg2:#e6d3ee;--ink:#2a1f45;--soft:#6a5b84;--accent:#c0396b;--card:#fffdfe;--line:#d6c2e4;--glow:rgba(192,57,107,.22);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100e26;--bg2:#271c4d;--ink:#f4eaf3;--soft:#b9a8cf;--accent:#ff9ec0;--card:#1a1536;--line:#3b3066;--glow:rgba(255,158,192,.24);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#100e26;--bg2:#271c4d;--ink:#f4eaf3;--soft:#b9a8cf;--accent:#ff9ec0;--card:#1a1536;--line:#3b3066;--glow:rgba(255,158,192,.24);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg2);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.8 Literata,Georgia,serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative;padding:2.5rem 1rem 3rem;color:#f4eaf3;background:radial-gradient(ellipse 90% 55% at 50% 38%,#33205e 0%,#211448 55%,#171136 100%)}
+.heart{position:relative;width:min(100%,62rem);aspect-ratio:1/.92;margin:0 auto}
+@media (max-width:600px){.mid{width:72%}}
+.letter{position:relative;z-index:31;width:min(100%,40rem);margin:4.5rem auto 0;text-align:center}
+.letter h1{font:italic 400 clamp(2rem,9vw,3.6rem)/1.15 "Instrument Serif",Georgia,serif}
+.letter small{display:block;font:500 clamp(1.1rem,4vw,1.6rem)/1.3 Caveat,cursive;color:#ff9ec0;margin-bottom:.3rem}
+.letter p{margin-top:1rem;font-size:clamp(.95rem,3vw,1.1rem);line-height:1.8;color:#cbbadd;font-style:italic}
+.t{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r));border:3px solid #130e2e;border-radius:6px;overflow:hidden;box-shadow:0 10px 22px -8px rgba(0,0,0,.65);background:var(--line);background:color-mix(in srgb,var(--accent) calc(var(--m)*1%),var(--line));animation:pop .6s both cubic-bezier(.3,1.5,.5,1)}
+.t img{width:100%;height:100%;object-fit:cover;display:block}
+.heart.still .t{animation:none}
+.heart.edit .t{cursor:pointer;outline:2px dashed var(--accent);outline-offset:2px}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
+.mid{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:54%;text-align:center;pointer-events:none}
+.mid h1{font:italic 400 clamp(2.4rem,9vw,5.2rem)/1 "Instrument Serif",Georgia,serif;color:#fff}
+.mid small{display:block;font:500 clamp(1.2rem,4vw,1.8rem)/1.2 Caveat,cursive;color:#ff9ec0;margin-bottom:.3rem}
+.mid p{margin-top:.8rem;font-size:clamp(.85rem,2.6vw,1.05rem);line-height:1.5;color:#b9a8cf;font-style:italic}
+.papers{position:relative;max-width:44rem;margin:0 auto;padding:3rem 1.5rem 6rem;text-align:center}
+.papers h2{font:italic 400 clamp(2rem,7vw,2.8rem)/1.15 "Instrument Serif",Georgia,serif}
+.papers>p{color:var(--soft);font-style:italic;margin:.4rem 0 2.8rem}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:2.4rem 1rem;justify-items:center}
+.fold{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:grid;gap:.7rem;justify-items:center;transform:rotate(var(--r,-3deg));transition:transform .2s}
+.fold:hover,.fold:focus-visible{transform:rotate(0) translateY(-6px)}
+.fold:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:4px}
+.pp{position:relative;width:5.6rem;aspect-ratio:3/4;border-radius:3px;overflow:hidden;box-shadow:0 12px 18px -8px rgba(0,0,0,.45);background:linear-gradient(to bottom,transparent 32%,rgba(90,60,30,.2) 33%,rgba(255,255,255,.55) 34%,transparent 36%,transparent 65%,rgba(90,60,30,.2) 66%,rgba(255,255,255,.55) 67%,transparent 69%),linear-gradient(#f9f1e5,#eee1cd)}
+.pp::before{content:"";position:absolute;top:0;right:0;width:1.3rem;height:1.3rem;background:linear-gradient(225deg,var(--bg2) 50%,#d9c8ad 50%)}
+.pp::after{content:"♥";position:absolute;left:50%;top:50%;width:1.6rem;height:1.6rem;margin:-.8rem 0 0 -.8rem;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;line-height:1}
+.lbl{font:500 1.3rem/1.2 Caveat,cursive;color:var(--soft)}
+dialog{border:0;padding:1rem;margin:auto;background:transparent;width:min(94vw,26rem);max-height:94vh;overflow:visible;color:#3a2e2a}
+dialog::backdrop{background:rgba(10,8,30,.78);backdrop-filter:blur(3px)}
+.sheet{max-height:82vh;overflow:auto;padding:1.4rem 1.8rem 2rem;border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform-origin:50% 0;animation:unfold .8s cubic-bezier(.2,.8,.2,1);background:linear-gradient(to bottom,transparent 32%,rgba(90,60,30,.12) 33%,transparent 34%,transparent 65%,rgba(90,60,30,.12) 66%,transparent 67%),linear-gradient(#fbf5ea,#f1e6d3)}
+@keyframes unfold{0%{opacity:0;transform:perspective(900px) rotateX(-85deg) scaleY(.25)}40%{opacity:1}100%{opacity:1;transform:perspective(900px) rotateX(0) scaleY(1)}}
+.x{float:right;position:sticky;top:0;appearance:none;border:0;background:none;font:400 2rem/1 Georgia,serif;color:#7a6a58;cursor:pointer;padding:0 .3rem}
+.sheet h3{font:italic 400 2.1rem/1.15 "Instrument Serif",Georgia,serif;color:#2a1f45;margin:.6rem 0 1rem}
+.sheet p{white-space:pre-line;font-style:italic;font-size:1.05rem;line-height:1.9}
+.end{text-align:center;padding:1rem 1.5rem 4rem;font:500 1.9rem Caveat,cursive;color:var(--soft);background:linear-gradient(var(--bg),var(--bg2))}
+.bar{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;width:max-content;max-width:94vw;padding:.5rem;background:var(--card);border:1px solid var(--line);border-radius:2rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);font:500 .9rem/1.2 Literata,Georgia,serif}
+.bar button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:.55rem .95rem;border-radius:2rem;cursor:pointer}
+.bar .go{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.bar button:disabled{opacity:.5}
+.bar span{color:var(--soft);padding:0 .4rem}
+.t.has{cursor:zoom-in}
+.heart.edit .t.has{cursor:pointer}
+#lb{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+#lb[open]{display:grid;place-items:center}
+#lbi{max-width:min(92vw,60rem);max-height:82vh;object-fit:contain;background:var(--card);border:6px solid var(--card);border-radius:4px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7);animation:zoom .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes zoom{from{opacity:.3;transform:translate(var(--fx,0px),var(--fy,0px)) scale(var(--fs,.94)) rotate(var(--fr,0deg))}to{opacity:1;transform:none}}
+.lx,.ln{position:fixed;appearance:none;border:0;border-radius:50%;width:2.8rem;height:2.8rem;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;font:400 1.9rem/1 Georgia,serif;cursor:pointer;backdrop-filter:blur(4px)}
+.ln[hidden]{display:none}
+.lx{top:calc(.8rem + env(safe-area-inset-top,0px));right:.8rem}
+.ln{top:50%;margin-top:-1.4rem}
+.lp{left:.6rem}
+.nx{right:.6rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Decorative edge notes ---------- */
+.edge-notes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;      /* never blocks clicks on your page */
+  z-index: 30;
+  overflow: hidden;
+  font-family: "Caveat", cursive;
+}
+
+.edge-note {
+  position: absolute;
+  padding: 10px 14px;
+  background: #fff6a8;
+  color: #2b2a22;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 1px rgba(0,0,0,.12),
+    0 5px 12px rgba(0,0,0,.18);
+  transform: rotate(var(--rot, -3deg));
+  /* little tape strip */
+}
+
+.edge-note::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 36px;
+  height: 12px;
+  background: rgba(255,255,255,.55);
+  border-left: 1px dashed rgba(0,0,0,.10);
+  border-right: 1px dashed rgba(0,0,0,.10);
+}
+
+/* colour variants */
+.edge-note:nth-child(5n+1) { background: #fff6a8; }
+.edge-note:nth-child(5n+2) { background: #ffd6e0; }
+.edge-note:nth-child(5n+3) { background: #cfe8ff; }
+.edge-note:nth-child(5n+4) { background: #d7f5c4; }
+.edge-note:nth-child(5n+5) { background: #e6d6ff; }
+
+/* --- placement: each note hugs an edge, at a different height --- */
+.edge-note.n1 { --rot: -4deg; top: 8%;  left: 14px;  }
+.edge-note.n2 { --rot:  3deg; top: 22%; right: 14px; }
+.edge-note.n3 { --rot: -2deg; top: 38%; left: 18px;  }
+.edge-note.n4 { --rot:  5deg; top: 55%; right: 12px; }
+.edge-note.n5 { --rot: -5deg; top: 70%; left: 16px;  }
+.edge-note.n6 { --rot:  2deg; top: 84%; right: 14px; }
+.edge-note.n7 { --rot: -3deg; top: 12%; right: 20px; }
+.edge-note.n8 { --rot:  4deg; top: 48%; left: 12px;  }
+
+/* On small screens: ALL notes show, smaller, scattered through the sections
+   they live in (display:contents anchors them to their section, so they
+   scroll along with the page instead of floating fixed) */
+@media (max-width: 760px) {
+  .edge-notes, .gif-notes { display: contents; }
+  .edge-note { pointer-events: none; font-size: .68rem; padding: 5px 8px; }
+  /* parked in the empty bands (above the heart, between sections, below the cards) so nothing covers a photo or word */
+  .edge-note.n1 { --rot: -5deg; top: 6px; left: 8px; right: auto; }
+  .edge-note.n2 { --rot: 4deg; top: 36%; right: 8px; left: auto; }
+  .edge-note.n3 { --rot: -3deg; bottom: 10px; left: 8px; top: auto; right: auto; }
+  .edge-note.n4 { --rot: 5deg; bottom: 10px; right: 8px; top: auto; left: auto; }
+  .edge-note.n5 { --rot: -4deg; top: 10px; left: 8px; right: auto; }
+  .edge-note.n6 { --rot: 3deg; bottom: 54px; right: 8px; top: auto; left: auto; }
+  .edge-note.n7 { --rot: -6deg; bottom: 54px; left: 8px; top: auto; right: auto; }
+  .edge-note.n8 { --rot: 4deg; bottom: 14px; left: 118px; top: auto; right: auto; }
+}
+
+@keyframes edgeFloat {
+  0%, 100% { transform: rotate(var(--rot)) translateY(0); }
+  50%      { transform: rotate(var(--rot)) translateY(-4px); }
+}
+.edge-note { animation: edgeFloat 6s ease-in-out infinite; }
+.edge-note:nth-child(2n) { animation-duration: 7s; animation-delay: -1s; }
+.edge-note:nth-child(3n) { animation-duration: 8s; animation-delay: -2s; }
+@media (prefers-reduced-motion: reduce) { .edge-note { animation: none; } }
+
+/* ---------- Letter-opening animation (shown when a poem is tapped) ---------- */
+.letter-fx{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(16,12,38,.55);backdrop-filter:blur(3px);pointer-events:none}
+.letter-fx[hidden]{display:none}
+.env{position:relative;width:min(340px,84vw);aspect-ratio:1.45;perspective:700px;filter:drop-shadow(0 24px 32px rgba(0,0,0,.45))}
+.env-letter{position:absolute;left:5%;right:5%;top:6%;bottom:8%;z-index:1;display:grid;place-items:center;align-content:center;gap:.55rem;border-radius:4px;background:linear-gradient(#fffaf0,#f7ecd8);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#fxTitle{font:500 1.7rem/1.2 Caveat,cursive;color:#c0396b}
+.env-lines{width:60%;height:1.9rem;background:repeating-linear-gradient(to bottom,#d8c9a8 0 2px,transparent 2px 11px)}
+.env-front{position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,#f3c6da,#e3a3c0);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:52%;z-index:3;background:linear-gradient(#eec3d6,#e0a2be);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center}
+.env-seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:1.15rem;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.letter-fx.go .env{animation:envIn .4s cubic-bezier(.3,1.4,.5,1) both,envZoom .45s 1.35s cubic-bezier(.5,0,.8,.4) both}
+.letter-fx.go .env-flap{animation:flapOpen .5s .3s cubic-bezier(.5,0,.3,1) both}
+.letter-fx.go .env-letter{animation:letterOut .6s .78s cubic-bezier(.3,1.2,.5,1) both}
+.letter-fx.go .env-seal{animation:sealOut .3s .28s ease both}
+@keyframes envIn{from{opacity:0;transform:scale(.55) translateY(36px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes envZoom{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.7) translateY(-24px)}}
+@keyframes flapOpen{0%{transform:rotateX(0deg);z-index:3}49%{z-index:3}50%{transform:rotateX(90deg);z-index:0}100%{transform:rotateX(180deg);z-index:0}}
+@keyframes letterOut{from{transform:translateY(10%) scale(.94)}to{transform:translateY(-42%) scale(1)}}
+@keyframes sealOut{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.letter-fx{display:none}}
+
+/* ---------- Song player, bottom-right ---------- */
+.player{position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:.35rem;padding:.35rem .5rem .35rem .35rem;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px);box-shadow:0 12px 28px -10px rgba(0,0,0,.55)}
+.player-main{appearance:none;border:0;background:none;padding:0;display:flex;align-items:center;gap:.6rem;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border-radius:999px}
+.player-main img{width:2.75rem;height:2.75rem;border-radius:50%;object-fit:cover;animation:spin 14s linear infinite}
+.player.is-paused .player-main img{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.player-meta{display:grid;line-height:1.25;padding-right:.2rem}
+.player-meta strong{font-size:.98rem;font-weight:600}
+.player-meta small{font-size:.78rem;color:var(--soft)}
+.player-mute{appearance:none;border:0;width:2.4rem;height:2.4rem;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);cursor:pointer}
+.player-main:focus-visible,.player-mute:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.player .ic-mute{display:none}
+.player.is-muted .ic-mute{display:block}
+.player.is-muted .ic-sound{display:none}
+@media (prefers-reduced-motion:reduce){.player-main img{animation:none}}
+
+/* ---------- Inline notes next to titles (mobile only) ---------- */
+.inline-note{display:none}
+@media (max-width:760px){
+  .inline-note{display:inline-block;margin:.55rem 0 .2rem;padding:7px 12px;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.12),0 5px 12px rgba(0,0,0,.2);font:500 1.05rem/1.2 Caveat,cursive;color:#2b2a22;pointer-events:none}
+  .inline-note.in1{background:#ffd6e0;transform:rotate(-3deg)}
+  .inline-note.in2{background:#fff6a8;transform:rotate(2deg);margin-bottom:2rem}
+}
+
+/* ---------- Random love GIFs around the edges, like the sticky notes ---------- */
+.gif-notes{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.gif-note{position:absolute;width:96px;height:96px;object-fit:cover;padding:5px;background:#fff;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.28);transform:rotate(var(--rot,-3deg));animation:edgeFloat 6s ease-in-out infinite}
+/* each GIF sticks onto its paired sticky note, overlapping the note's corner:
+   g1+n1, g2+n2, g3+n3, g4+n4, g5+n5, g6+n6 */
+.gif-note.g1{--rot:-4deg;top:calc(8% + 20px);left:118px}
+.gif-note.g2{--rot:3deg;top:calc(22% + 20px);right:118px;animation-duration:7s;animation-delay:-1s}
+.gif-note.g3{--rot:-2deg;top:calc(38% - 64px);left:126px;animation-duration:8s;animation-delay:-2s}
+.gif-note.g4{--rot:4deg;top:calc(55% - 64px);right:104px}
+.gif-note.g5{--rot:-5deg;top:calc(70% - 64px);left:124px;animation-duration:7.5s;animation-delay:-3s}
+.gif-note.g6{--rot:2deg;top:calc(84% - 64px);right:96px;animation-duration:6.5s;animation-delay:-1.5s}
+@keyframes gifFloat{0%,100%{transform:rotate(var(--rot,-3deg)) translateY(0)}50%{transform:rotate(var(--rot,-3deg)) translateY(-5px)}}
+.gif-note{animation-name:gifFloat}
+.gif-note.g7{--rot:-3deg;top:calc(48% - 40px);left:150px;animation-duration:7s;animation-delay:-.5s}
+/* at tablet widths the heart fills the screen, so edge GIFs would sit on photos: hide them there */
+@media (max-width:1100px) and (min-width:761px){ .gif-note{display:none} }
+@media (max-width:760px){
+  .gif-note{display:block;width:46px;height:46px;padding:3px;border-radius:8px;pointer-events:none}
+  .gif-note.g1{top:0;right:64px;left:auto}
+  .gif-note.g2{top:calc(36% - 12px);left:8px;right:auto}
+  .gif-note.g3{top:43.5%;left:8px;right:auto}
+  .gif-note.g4{top:49%;right:8px;left:auto}
+  .gif-note.g5{top:2px;right:64px;left:auto}
+  .gif-note.g6{bottom:46px;left:158px;top:auto;right:auto}
+  .gif-note.g7{bottom:2px;left:300px;top:auto;right:auto}
+}
+@media (prefers-reduced-motion:reduce){.gif-note{animation:none}}
+
+/* ---------- Stickers + notes pinned beside the headings; they scroll with that section ---------- */
+.sec-head{position:relative}
+.sec-gif{position:absolute;z-index:2;width:62px;height:62px;object-fit:cover;padding:4px;background:#fff;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.3);pointer-events:none}
+.sh-gif-a{left:-6px;top:-16px;transform:rotate(-6deg)}
+.sh-gif-b{right:-6px;top:-14px;transform:rotate(5deg)}
+.sec-note{position:absolute;z-index:2;padding:7px 11px;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.12),0 5px 12px rgba(0,0,0,.2);font:500 1.1rem/1.2 Caveat,cursive;color:#2b2a22;white-space:nowrap;pointer-events:none}
+.sh-note-a{right:-4px;top:34%;background:#ffd6e0;transform:rotate(3deg)}
+.sh-note-b{left:-4px;top:38%;background:#fff6a8;transform:rotate(-3deg)}
+@media(min-width:1101px){
+  .sec-gif{width:86px;height:86px}
+  .sh-gif-a{left:-92px;top:-8px}
+  .sh-note-a{right:-118px;top:40%}
+  .sh-gif-b{right:-92px;top:-6px}
+  .sh-note-b{left:-128px;top:42%}
+}
+@media(max-width:760px){
+  .sec-gif{width:48px;height:48px;padding:3px;border-radius:8px}
+  .sh-gif-a{left:0;top:-12px}
+  .sh-note-a{right:0;top:106%;font-size:.9rem;padding:5px 8px}
+  .sh-gif-b{right:0;top:-10px}
+  .sh-note-b{left:50%;top:86%;transform:translateX(-50%) rotate(-3deg);font-size:.9rem;padding:5px 8px}
+}
+
+/* soft halo behind words near stickers, so text stays readable without looking busy */
+.letter h1,.letter p,.papers h2,.papers>p,.lbl{text-shadow:0 1px 10px rgba(20,12,48,.9)}
+
+/* ---------- Memory placeholders (polaroids): swap a .ph div for a photo, edit its caption ---------- */
+.memory{background:#fff;padding:.6rem .6rem .45rem;border-radius:4px;box-shadow:0 14px 26px -12px rgba(0,0,0,.55);margin:0;width:min(178px,74vw)}
+.memory .ph{aspect-ratio:4/3;border:2px dashed #c3a6dd;border-radius:3px;background:var(--bg);color:var(--soft);display:grid;place-items:center;align-content:center;gap:.1rem}
+.memory .ph span{font:400 2.1rem/1 "Instrument Serif",Georgia,serif}
+.memory .ph small{font:500 1.05rem Caveat,cursive}
+.memory figcaption{font:500 1.25rem/1.3 Caveat,cursive;color:#2a1f45;text-align:center;padding-top:.35rem}
+.memories{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center;margin-top:3.2rem}
+.memories .memory{transform:rotate(var(--r,-3deg))}
+.memory.m1{--r:-4deg}.memory.m2{--r:2.5deg}.memory.m3{--r:-2deg}
+.memory.side{display:none}
+@media(min-width:1101px){
+  .memory.side{display:block;position:absolute;z-index:2;width:164px}
+  .side-l{left:-196px;top:47%;transform:rotate(-5deg)}
+  .side-r{right:-196px;top:66%;transform:rotate(4deg)}
+}

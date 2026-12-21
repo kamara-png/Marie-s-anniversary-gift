@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e26">
+  <title>Happy anniversary, Marianna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="stage">
+  <div class="heart" id="heart">
+    <div class="mid">
+      <h1><small>happy anniversary</small>Marianna</h1>
+      <p>I folded some things for you below.</p>
+    </div>
+  </div>
+  <div class="letter">
+      <div class="sec-head"><h1><small>soooo<br /> Hii my love its your favourite </small>Cute Stalker</h1><img class="sec-gif sh-gif-a" src="images/gifs/love-02.gif" alt=""><span class="sec-note sh-note-a">hi my love ♡</span></div><br /><small> and best of all, your </small><div class="sec-head"><h1>Boyfriend 😘</h1><img class="sec-gif sh-gif-b" src="images/gifs/love-05.gif" alt=""><span class="sec-note sh-note-b">your favourite, obviously</span></div>
+      <p>I've been writing and making stuff for you "IN SECRET" when I was drunk and "Brandon" been doing the rest <br /> so
+      i decided to show them to you finally <br /> even tho you is SUPER</p><h1><small>SUPER</small> MEAN</h1>
+     <p> PS don't judge my poetry , i was drunk and maybe still is 🤷🏽‍♀️😔</p>
+  <!-- Memory placeholders in the empty side margins (wide screens): replace a .ph div with an <img> and edit the caption -->
+  <figure class="memory side side-l"><div class="ph"><span>+</span><small>your photo here</small></div><figcaption>a favourite memory</figcaption></figure>
+  <figure class="memory side side-r"><div class="ph"><span>+</span><small>your photo here</small></div><figcaption>little text about it</figcaption></figure>
+  </div>
+  <!-- Mobile: these scroll with this section; desktop: fixed to the viewport -->
+  <div class="gif-notes" aria-hidden="true">
+    <img class="gif-note g1" src="images/gifs/love-01.gif" alt="">
+    <img class="gif-note g2" src="images/gifs/love-03.gif" alt="">
+    <img class="gif-note g3" src="images/gifs/love-04.gif" alt="">
+    <img class="gif-note g4" src="images/gifs/love-06.gif" alt="">
+  </div>
+  <div class="edge-notes" aria-hidden="true">
+    <span class="edge-note n1">you're my favourite person 💛</span>
+    <span class="edge-note n2">i still get butterflies</span>
+    <span class="edge-note n3">drunk poetry &gt; real poetry</span>
+    <span class="edge-note n4">my cute stalker 🤍</span>
+  </div>
+</header>
+<main class="papers">
+  <h2>Things I wrote for you</h2>
+  <p>Tap a paper to open it.</p>
+  <span class="inline-note in2">made with love (and typos)</span>
+  <div class="shelf" id="shelf"></div>
+  <!-- Memory placeholders: replace a .ph div with <img src="images/your-photo.jpg" alt=""> and edit the caption text below it -->
+  <div class="memories">
+    <figure class="memory m1"><div class="ph"><span>+</span><small>your photo here</small></div><figcaption>a favourite memory</figcaption></figure>
+    <figure class="memory m2"><div class="ph"><span>+</span><small>your photo here</small></div><figcaption>little text about it</figcaption></figure>
+    <figure class="memory m3"><div class="ph"><span>+</span><small>your photo here</small></div><figcaption>one more memory</figcaption></figure>
+  </div>
+  <!-- Mobile: these scroll with this section; desktop: fixed to the viewport -->
+  <div class="gif-notes" aria-hidden="true">
+    <img class="gif-note g5" src="images/gifs/love-07.gif" alt="">
+    <img class="gif-note g6" src="images/gifs/love-01.gif" alt="">
+    <img class="gif-note g7" src="images/gifs/love-03.gif" alt="">
+  </div>
+  <div class="edge-notes" aria-hidden="true">
+    <span class="edge-note n5">super mean (affectionate)</span>
+    <span class="edge-note n6">brandon says hi</span>
+    <span class="edge-note n7">1 year of you</span>
+    <span class="edge-note n8">i'd fold a thousand papers</span>
+  </div>
+</main>
+<footer class="end">Love, Calvin</footer>
+<dialog id="lb" aria-label="Photo viewer"><img id="lbi" alt=""><button class="lx" type="button" aria-label="Close">×</button><button class="ln lp" type="button" aria-label="Previous photo">‹</button><button class="ln nx" type="button" aria-label="Next photo">›</button></dialog>
+<dialog id="dl" aria-labelledby="ti">
+  <div class="sheet"><button class="x" type="button" aria-label="Close">×</button><h3 id="ti"></h3><p id="bd"></p></div>
+</dialog>
+<!-- Letter-opening animation shown before a poem opens -->
+<div id="letterFx" class="letter-fx" hidden aria-hidden="true">
+  <div class="env">
+    <div class="env-letter"><span id="fxTitle"></span><span class="env-lines"></span></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">♥</div>
+  </div>
+</div>
+<!-- Autoplay song player, bottom-right -->
+<div class="player" id="player">
+  <button class="player-main" id="playerMain" type="button" aria-label="Play or pause Sienna by The Marías">
+    <img src="images/cover-sienna.jpg" alt="Submarine album cover" width="48" height="48">
+    <span class="player-meta"><strong>Sienna</strong><small>The Marías</small></span>
+  </button>
+  <button class="player-mute" id="muteBtn" type="button" aria-label="Mute song">
+    <svg class="ic-sound" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+    <svg class="ic-mute" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
+  </button>
+  <audio id="bgSong" src="audio/sienna-the-marias.m4a" loop preload="auto"></audio>
+</div>
+</body>
+</html>
