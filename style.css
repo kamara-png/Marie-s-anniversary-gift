@@ -200,7 +200,7 @@ dialog::backdrop{background:rgba(10,8,30,.78);backdrop-filter:blur(3px)}
 .gif-note{animation-name:gifFloat}
 .gif-note.g7{--rot:-3deg;top:calc(48% - 40px);left:150px;animation-duration:7s;animation-delay:-.5s}
 /* at tablet widths the heart fills the screen, so edge GIFs would sit on photos: hide them there */
-@media (max-width:1100px) and (min-width:761px){ .gif-note{display:none} }
+@media (max-width:1400px) and (min-width:761px){ .gif-note{display:none} }
 @media (max-width:760px){
   .gif-note{display:block;width:46px;height:46px;padding:3px;border-radius:8px;pointer-events:none}
   .gif-note.g1{top:0;right:64px;left:auto}
@@ -254,3 +254,8 @@ dialog::backdrop{background:rgba(10,8,30,.78);backdrop-filter:blur(3px)}
   .side-l{left:-196px;top:47%;transform:rotate(-5deg)}
   .side-r{right:-196px;top:66%;transform:rotate(4deg)}
 }
+
+/* Day counter under the hero title + tap-to-unmute pulse on the speaker icon */
+.mid p.counter{font:500 clamp(1.15rem,3.6vw,1.5rem)/1.2 Caveat,cursive;color:#ff9ec0;margin-top:.45rem}
+.player.needs-tap .player-mute{animation:tapPulse 1.6s ease-in-out infinite}
+@keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}

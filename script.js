@@ -1,5 +1,5 @@
 /* Anniversary page data */
-const initialState = {"photos":["images/photo-01.jpg","images/photo-02.jpg","images/photo-03.jpg","images/photo-04.jpg","images/photo-05.jpg","images/photo-06.jpg","images/photo-07.jpg","images/photo-08.jpg","images/photo-09.jpg","images/photo-10.jpg","images/photo-11.jpg","images/photo-12.jpg","images/photo-13.jpg","images/photo-14.jpg","images/photo-15.jpg","images/photo-16.jpg","images/photo-17.jpg","images/photo-18.jpg","images/photo-19.jpg","images/photo-20.jpg","images/photo-21.jpg","images/photo-22.jpg","images/photo-23.jpg","images/photo-24.jpg","images/photo-25.jpg","images/photo-26.jpg"],"poems":[{"t":"Poem 1","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 2","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 3","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 4","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 5","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 6","b":"Your poem goes here.\nEvery line break stays just as you type it."}]};
+const initialState = {"photos":["images/photo-01.webp","images/photo-02.webp","images/photo-03.webp","images/photo-04.webp","images/photo-05.webp","images/photo-06.webp","images/photo-07.webp","images/photo-08.webp","images/photo-09.webp","images/photo-10.webp","images/photo-11.webp","images/photo-12.webp","images/photo-13.webp","images/photo-14.webp","images/photo-15.webp","images/photo-16.webp","images/photo-17.webp","images/photo-18.webp","images/photo-19.webp","images/photo-20.webp","images/photo-21.webp","images/photo-22.webp"],"poems":[{"t":"Poem 1","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 2","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 3","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 4","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 5","b":"Your poem goes here.\nEvery line break stays just as you type it."},{"t":"Poem 6","b":"Your poem goes here.\nEvery line break stays just as you type it."}]};
 
 /* Page interactions */
 var st=structuredClone(initialState),orig=JSON.stringify(st);
@@ -16,7 +16,7 @@ var tot=L[400],s=Math.min(16,262/N);
 for(i=0;i<N;i++){var d=i/N*tot;while(L[j+1]<d)j++;var p=pts[j],e=document.createElement('div');
 e.className='t';
 e.style.cssText='left:'+(50+p[0]*2.7)+'%;top:'+((0.384-p[1]*0.027)/0.92*100)+'%;width:'+s+'%;--r:'+(((i*7)%11-5)*1.4)+'deg;--m:'+(12+(i*13)%34)+';animation-delay:'+(i*40)+'ms';
-if(P[i]){var im=new Image();im.src=P[i];im.alt='';e.appendChild(im);e.className+=' has';e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Enlarge photo '+(i+1));e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click();}};}
+if(P[i]){var im=new Image();im.loading='lazy';im.decoding='async';im.src=P[i];im.alt='';e.appendChild(im);e.className+=' has';e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Enlarge photo '+(i+1));e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click();}};}
 e.onclick=(function(k){return function(){if(!editing){if(P[k])lbShow(k,this);return;}tapped=k<P.length?k:-1;fi.click();};})(i);
 box.appendChild(e);}
 setTimeout(function(){box.classList.add('still');},N*40+800);
@@ -59,10 +59,10 @@ lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;
 var song=document.getElementById('bgSong'),player=document.getElementById('player'),muteBtn=document.getElementById('muteBtn'),playerMain=document.getElementById('playerMain');
 if(song&&player&&muteBtn){
 function syncPlayer(){var m=song.muted||song.volume===0;player.classList.toggle('is-muted',m);player.classList.toggle('is-paused',song.paused);muteBtn.setAttribute('aria-label',m?'Unmute song':'Mute song');}
-var attempt=song.play();if(attempt)attempt.catch(function(){song.muted=true;var p2=song.play();if(p2)p2.catch(function(){});});
+var attempt=song.play();if(attempt)attempt.catch(function(){song.muted=true;player.classList.add('needs-tap');var p2=song.play();if(p2)p2.catch(function(){});});
 song.addEventListener('volumechange',syncPlayer);song.addEventListener('play',syncPlayer);song.addEventListener('pause',syncPlayer);syncPlayer();
-muteBtn.onclick=function(ev){ev.stopPropagation();song.muted=!song.muted;if(song.paused)song.play().catch(function(){});syncPlayer();};
-playerMain.onclick=function(){if(song.paused)song.play().catch(function(){});else song.pause();};
+muteBtn.onclick=function(ev){ev.stopPropagation();player.classList.remove('needs-tap');song.muted=!song.muted;if(song.paused)song.play().catch(function(){});syncPlayer();};
+playerMain.onclick=function(){player.classList.remove('needs-tap');if(song.paused)song.play().catch(function(){});else song.pause();};
 }
 
 /* Random love GIFs: shuffle which GIF sits in which edge spot, with a random tilt, each load. */
@@ -72,3 +72,8 @@ var gifFiles=['love-01.gif','love-03.gif','love-04.gif','love-06.gif','love-07.g
 for(var gi=gifFiles.length-1;gi>0;gi--){var gj=Math.floor(Math.random()*(gi+1)),gt=gifFiles[gi];gifFiles[gi]=gifFiles[gj];gifFiles[gj]=gt;}
 gifSlots.forEach(function(g,k){g.src='images/gifs/'+gifFiles[k%gifFiles.length];g.style.setProperty('--rot',((Math.random()*14-7).toFixed(1))+'deg');g.style.animationDelay=(-Math.random()*4).toFixed(1)+'s';});
 }
+
+/* Day counter under the hero title. Edit START_DATE to change the start date. */
+var START_DATE=new Date(2026,1,20);/* 20 February 2026 */
+var dc=document.getElementById('dayCounter');
+if(dc){var nowD=new Date();nowD.setHours(0,0,0,0);var days=Math.max(0,Math.floor((nowD-START_DATE)/864e5));var yrs=Math.floor(days/365),rem=days%365;dc.textContent=yrs>0?("♥ "+yrs+(yrs>1?" years":" year")+", "+rem+(rem===1?" day":" days")+" with you"):("♥ "+days+(days===1?" day":" days")+" of you");}
