@@ -73,7 +73,8 @@ for(var gi=gifFiles.length-1;gi>0;gi--){var gj=Math.floor(Math.random()*(gi+1)),
 gifSlots.forEach(function(g,k){g.src='images/gifs/'+gifFiles[k%gifFiles.length];g.style.setProperty('--rot',((Math.random()*14-7).toFixed(1))+'deg');g.style.animationDelay=(-Math.random()*4).toFixed(1)+'s';});
 }
 
-/* Day counter under the hero title. Edit START_DATE to change the start date. */
+/* Dating timer under the hero title (counts up every second). Edit START_DATE to change the start date. */
 var START_DATE=new Date(2026,1,20);/* 20 February 2026 */
 var dc=document.getElementById('dayCounter');
-if(dc){var nowD=new Date();nowD.setHours(0,0,0,0);var days=Math.max(0,Math.floor((nowD-START_DATE)/864e5));var yrs=Math.floor(days/365),rem=days%365;dc.textContent=yrs>0?("♥ "+yrs+(yrs>1?" years":" year")+", "+rem+(rem===1?" day":" days")+" with you"):("♥ "+days+(days===1?" day":" days")+" of you");}
+function tickCounter(){if(!dc)return;var diff=Math.max(0,Date.now()-START_DATE.getTime());var days=Math.floor(diff/864e5);var yrs=Math.floor(days/365),rem=days%365;var secs=Math.floor(diff/1e3)%60,mins=Math.floor(diff/6e4)%60,hrs=Math.floor(diff/36e5)%24;var pad=function(n){return(n<10?"0":"")+n;};dc.textContent=(yrs>0?("♥ "+yrs+(yrs>1?" years":" year")+", "+rem+(rem===1?" day":" days")):("♥ "+days+(days===1?" day":" days")+" of you"))+", "+pad(hrs)+":"+pad(mins)+":"+pad(secs);}
+tickCounter();setInterval(tickCounter,1000);
