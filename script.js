@@ -61,15 +61,19 @@ lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')lbShow(cur-1);i
 lb.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;},{passive:true});
 lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)lbShow(cur+(d<0?1:-1));},{passive:true});
 
-/* Song player: autoplay on load. Browsers block autoplay with sound, so if that
-   is rejected the song starts muted and the speaker icon shows "unmute". */
+/* Song player: never starts muted. Browsers sometimes block sound-on autoplay before any
+   interaction; in that case the song stays paused (unmuted, pulsing player) and starts
+   unmuted on the very first tap/click/keypress anywhere on the page. */
 var song=document.getElementById('bgSong'),player=document.getElementById('player'),muteBtn=document.getElementById('muteBtn'),playerMain=document.getElementById('playerMain');
 if(song&&player&&muteBtn){
-function syncPlayer(){var m=song.muted||song.volume===0;player.classList.toggle('is-muted',m);player.classList.toggle('is-paused',song.paused);muteBtn.setAttribute('aria-label',m?'Unmute song':'Mute song');}
-var attempt=song.play();if(attempt)attempt.catch(function(){song.muted=true;player.classList.add('needs-tap');var p2=song.play();if(p2)p2.catch(function(){});});
+function syncPlayer(){var m=song.muted||song.volume===0;player.classList.toggle('is-muted',m);player.classList.toggle('is-paused',song.paused);muteBtn.setAttribute('aria-label',m?'Unmute song':'Mute song');if(!song.paused)player.classList.remove('needs-tap');}
+function unlockSong(ev){if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#player'))return;/* player buttons handle themselves */
+player.classList.remove('needs-tap');if(song.paused&&!song.muted)song.play().catch(function(){});}
+var attempt=song.play();if(attempt)attempt.catch(function(){song.muted=false;player.classList.add('needs-tap');syncPlayer();
+['pointerdown','touchstart','keydown','click'].forEach(function(ev){addEventListener(ev,unlockSong,{capture:true,passive:true});});});
 song.addEventListener('volumechange',syncPlayer);song.addEventListener('play',syncPlayer);song.addEventListener('pause',syncPlayer);syncPlayer();
 muteBtn.onclick=function(ev){ev.stopPropagation();player.classList.remove('needs-tap');song.muted=!song.muted;if(song.paused)song.play().catch(function(){});syncPlayer();};
-playerMain.onclick=function(){player.classList.remove('needs-tap');if(song.paused)song.play().catch(function(){});else song.pause();};
+playerMain.onclick=function(){player.classList.remove('needs-tap');if(song.paused){song.muted=false;song.play().catch(function(){});}else song.pause();syncPlayer();};
 /* Background karaoke lyrics: [start,end,spicy,[[word,start],...]] — word-synced timings for the album version (225s).
    The track of lines scrolls so the current line sits ~38% down the screen; words fill white as they are sung. */
 var lyricBg=document.getElementById('lyricBg'),lyricTrack=document.getElementById('lyricTrack'),lyricSR=document.getElementById('lyricSR');
