@@ -6,7 +6,7 @@ html{background:var(--bg2);scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.8 Literata,Georgia,serif;-webkit-font-smoothing:antialiased}
 .stage{position:relative;padding:2.5rem 1rem 3rem;color:#f4eaf3;background:radial-gradient(ellipse 90% 55% at 50% 38%,#33205e 0%,#211448 55%,#171136 100%)}
 .heart{position:relative;width:min(100%,62rem);aspect-ratio:1/.92;margin:0 auto}
-@media (max-width:600px){.mid{width:72%}}
+@media (max-width:600px){.heart{aspect-ratio:1/1.04}.mid{width:60%;top:43%;z-index:5;text-shadow:0 2px 14px rgba(20,12,48,.85),0 1px 3px rgba(20,12,48,.6)}.mid h1{font-size:clamp(1.9rem,8.5vw,2.4rem)}}
 .letter{position:relative;z-index:31;width:min(100%,40rem);margin:4.5rem auto 0;text-align:center}
 .letter h1{font:italic 400 clamp(2rem,9vw,3.6rem)/1.15 "Instrument Serif",Georgia,serif}
 .letter small{display:block;font:500 clamp(1.1rem,4vw,1.6rem)/1.3 Caveat,cursive;color:#ff9ec0;margin-bottom:.3rem}
@@ -16,7 +16,7 @@ body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.8 Literata,Georgi
 .heart.still .t{animation:none}
 .heart.edit .t{cursor:pointer;outline:2px dashed var(--accent);outline-offset:2px}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
-.mid{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:54%;text-align:center;pointer-events:none}
+.mid{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:54%;text-align:center;pointer-events:none;z-index:5}
 .mid h1{font:italic 400 clamp(2.4rem,9vw,5.2rem)/1 "Instrument Serif",Georgia,serif;color:#fff}
 .mid small{display:block;font:500 clamp(1.2rem,4vw,1.8rem)/1.2 Caveat,cursive;color:#ff9ec0;margin-bottom:.3rem}
 .mid p{margin-top:.8rem;font-size:clamp(.85rem,2.6vw,1.05rem);line-height:1.5;color:#b9a8cf;font-style:italic}
@@ -175,6 +175,26 @@ dialog::backdrop{background:rgba(10,8,30,.78);backdrop-filter:blur(3px)}
 .player .ic-mute{display:none}
 .player.is-muted .ic-mute{display:block}
 .player.is-muted .ic-sound{display:none}
+/* Background karaoke lyrics behind the poems: the playing line stays sharp but muted (no pill/outline),
+   every other line is blurred into the background. The poems section sits on an underwater-blue
+   gradient sampled from the Sienna cover (deep navy -> steel blue -> pale seafloor). */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lyric-bg{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .8s ease;-webkit-mask-image:linear-gradient(to bottom,transparent,black 16%,black 80%,transparent);mask-image:linear-gradient(to bottom,transparent,black 16%,black 80%,transparent)}
+.lyric-bg.on{opacity:.7}/* faded in only while the poems section is on screen (toggled in script.js) */
+@media (prefers-reduced-motion:reduce){.lyric-bg{transition:none}}
+.lyric-track{position:absolute;left:0;right:0;top:0;will-change:transform;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.lyric-line{width:min(90vw,42rem);margin:0 auto;padding:.3em .45em;font:700 clamp(1.4rem,6vw,2.5rem)/1.18 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;color:rgba(210,228,245,.5);opacity:.4;filter:blur(2.4px)}
+.lyric-word{white-space:pre}
+.lyric-line.now{opacity:.8;filter:none;color:rgba(235,244,252,.45)}
+.lyric-word.w-done{color:rgba(235,244,252,.8)}
+.lyric-word.w-now{color:rgba(255,255,255,.92);text-shadow:0 0 6px rgba(255,255,255,.85),0 0 20px rgba(150,195,240,.6)}/* playing word: no fill/block, just a glow */
+/* cover-matched gradient behind the poems section, full-bleed, fading out at both ends */
+.papers::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:radial-gradient(ellipse 85% 40% at 50% 12%,rgba(126,178,214,.35),transparent 62%),linear-gradient(180deg,#101f47 0%,#1a3763 34%,#274a7c 62%,#46679a 82%,#6d8ab0 100%);-webkit-mask-image:linear-gradient(to bottom,transparent,black 3.5rem,black calc(100% - 5rem),transparent);mask-image:linear-gradient(to bottom,transparent,black 3.5rem,black calc(100% - 5rem),transparent)}
+.papers{color:#d9e6f5;z-index:1}/* z-index makes .papers a stacking context, so the ::before gradient (z-index:-1) sits above the page background but below the papers */
+.papers h2{color:#fff}
+.papers>p{color:#b3c9e4}
+.papers .lbl{color:#b3c9e4}
+@media (prefers-reduced-motion:reduce){.lyric-track{transition:none}.lyric-line{filter:none}}
 @media (prefers-reduced-motion:reduce){.player-main img{animation:none}}
 
 /* ---------- Inline notes next to titles (mobile only) ---------- */
