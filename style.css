@@ -183,8 +183,9 @@ dialog::backdrop{background:rgba(10,8,30,.78);backdrop-filter:blur(3px)}
 .lyric-bg.on{opacity:.7}/* faded in only while the poems section is on screen (toggled in script.js) */
 @media (prefers-reduced-motion:reduce){.lyric-bg{transition:none}}
 .lyric-track{position:absolute;left:0;right:0;top:0;will-change:transform;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
-.lyric-line{width:min(90vw,42rem);margin:0 auto;padding:.3em .45em;font:700 clamp(1.4rem,6vw,2.5rem)/1.18 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;color:rgba(210,228,245,.5);opacity:.4;filter:blur(2.4px)}
-.lyric-word{white-space:pre}
+.lyric-line{width:min(92vw,44rem);margin:0 auto;padding:.3em .45em;text-align:center;text-wrap:balance;font:700 clamp(1.2rem,3.8vw,1.9rem)/1.22 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;overflow-wrap:break-word;color:rgba(210,228,245,.5);opacity:.4;filter:blur(2.4px)}
+.lyric-word{white-space:pre-wrap}/* pre-wrap (not pre) so long lines wrap at word spaces and stay on screen */
+@media (max-width:600px){.lyric-line{width:92vw;font-size:clamp(1.05rem,4.6vw,1.35rem)}}
 .lyric-line.now{opacity:.8;filter:none;color:rgba(235,244,252,.45)}
 .lyric-word.w-done{color:rgba(235,244,252,.8)}
 .lyric-word.w-now{color:rgba(255,255,255,.92);text-shadow:0 0 6px rgba(255,255,255,.85),0 0 20px rgba(150,195,240,.6)}/* playing word: no fill/block, just a glow */
@@ -262,6 +263,7 @@ dialog::backdrop{background:rgba(10,8,30,.78);backdrop-filter:blur(3px)}
 /* ---------- Memory placeholders (polaroids): swap a .ph div for a photo, edit its caption ---------- */
 .memory{background:#fff;padding:.6rem .6rem .45rem;border-radius:4px;box-shadow:0 14px 26px -12px rgba(0,0,0,.55);margin:0;width:min(178px,74vw)}
 .memory .ph{aspect-ratio:4/3;border:2px dashed #c3a6dd;border-radius:3px;background:var(--bg);color:var(--soft);display:grid;place-items:center;align-content:center;gap:.1rem}
+.memory img,.memory video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:3px;background:var(--bg)}
 .memory .ph span{font:400 2.1rem/1 "Instrument Serif",Georgia,serif}
 .memory .ph small{font:500 1.05rem Caveat,cursive}
 .memory figcaption{font:500 1.25rem/1.3 Caveat,cursive;color:#2a1f45;text-align:center;padding-top:.35rem}
@@ -277,5 +279,5 @@ dialog::backdrop{background:rgba(10,8,30,.78);backdrop-filter:blur(3px)}
 
 /* Day counter under the hero title + tap-to-unmute pulse on the speaker icon */
 .mid p.counter{font:500 clamp(1.15rem,3.6vw,1.5rem)/1.2 Caveat,cursive;color:#ff9ec0;margin-top:.45rem}
-.player.needs-tap .player-mute{animation:tapPulse 1.6s ease-in-out infinite}
+.player.needs-tap .player-main{animation:tapPulse 1.6s ease-in-out infinite}
 @keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}

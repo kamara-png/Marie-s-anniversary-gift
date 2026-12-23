@@ -45,6 +45,12 @@ sh.appendChild(b);});
 dl.querySelector('.x').onclick=function(){if(dl.close)dl.close();else dl.removeAttribute('open');};
 dl.addEventListener('click',function(e){if(e.target===dl&&dl.close)dl.close();});
 
+/* Memory videos (.mem-video): muted, plays only while scrolled into view, pauses when it leaves */
+var memVids=document.querySelectorAll('.mem-video');
+if(memVids.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+var memVio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause();});},{threshold:.35});
+memVids.forEach(function(v){memVio.observe(v);});}
+
 /* Photo viewer: tap a heart photo to see it large. */
 var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),cur=0,sx=0;
 function shut(){if(lb.close)lb.close();else lb.removeAttribute('open');}
@@ -73,7 +79,7 @@ var attempt=song.play();if(attempt)attempt.catch(function(){song.muted=false;pla
 ['pointerdown','touchstart','keydown','click'].forEach(function(ev){addEventListener(ev,unlockSong,{capture:true,passive:true});});});
 song.addEventListener('volumechange',syncPlayer);song.addEventListener('play',syncPlayer);song.addEventListener('pause',syncPlayer);syncPlayer();
 muteBtn.onclick=function(ev){ev.stopPropagation();player.classList.remove('needs-tap');song.muted=!song.muted;if(song.paused)song.play().catch(function(){});syncPlayer();};
-playerMain.onclick=function(){player.classList.remove('needs-tap');if(song.paused){song.muted=false;song.play().catch(function(){});}else song.pause();syncPlayer();};
+playerMain.onclick=function(){player.classList.remove('needs-tap');if(song.paused)song.play().catch(function(){});else song.pause();syncPlayer();};
 /* Background karaoke lyrics: [start,end,spicy,[[word,start],...]] — word-synced timings for the album version (225s).
    The track of lines scrolls so the current line sits ~38% down the screen; words fill white as they are sung. */
 var lyricBg=document.getElementById('lyricBg'),lyricTrack=document.getElementById('lyricTrack'),lyricSR=document.getElementById('lyricSR');
